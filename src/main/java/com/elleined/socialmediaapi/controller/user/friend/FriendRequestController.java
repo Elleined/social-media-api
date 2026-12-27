@@ -63,7 +63,7 @@ public class FriendRequestController {
 
         // Saving entities
         FriendRequest friendRequest = friendService.sendFriendRequest(currentUser, userToAdd);
-        FriendRequestNotification friendRequestNotification = friendRequestNotificationService.save(currentUser, userToAdd, STR."\{currentUser.getName()} sent you a friend request", friendRequest);
+        FriendRequestNotification friendRequestNotification = friendRequestNotificationService.save(currentUser, userToAdd, currentUser.getName() + " sent you a friend request", friendRequest);
 
         // DTO Conversion
         FriendRequestNotificationDTO friendRequestNotificationDTO = friendRequestNotificationMapper.toDTO(friendRequestNotification);
@@ -83,7 +83,7 @@ public class FriendRequestController {
 
         // Saving entities
         friendService.acceptFriendRequest(currentUser, friendRequest);
-        FriendRequestNotification friendRequestNotification = friendRequestNotificationService.save(currentUser, receiver, STR."\{receiver.getName()} accepted your friend request.", friendRequest);
+        FriendRequestNotification friendRequestNotification = friendRequestNotificationService.save(currentUser, receiver, currentUser.getName() + " accepted your friend request.", friendRequest);
 
         // DTO Conversion
         FriendRequestNotificationDTO friendRequestNotificationDTO = friendRequestNotificationMapper.toDTO(friendRequestNotification);

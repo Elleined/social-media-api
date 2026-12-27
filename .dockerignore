@@ -1,0 +1,5 @@
+# Ignore everything
+*
+
+# Allow only the packaged application JAR
+!/build/libs/social-media-api.jar

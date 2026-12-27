@@ -29,6 +29,6 @@ public class ReplyMentionNotification extends MentionNotification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} mentioned you and others in a reply: \"\{this.getReply().getBody()}\" ";
+        return this.getCreator().getName() + " mentioned you and others in a reply: \"" + this.getReply().getBody() + "\" ";
     }
 }

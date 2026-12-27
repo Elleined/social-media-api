@@ -25,7 +25,15 @@ public class SecurityConfiguration {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Only use for JWT
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class) // Only use for JWT
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/login/**", "/register/**").permitAll()
+                        .requestMatchers(
+                                "/login/**",
+                                "/register/**",
+                                "/actuator/health",
+                                "/actuator/info",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
                         .anyRequest().authenticated())
                 .build();
     }

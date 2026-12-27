@@ -91,32 +91,24 @@ public class UserServiceImpl implements UserService, UserServiceRestriction {
 
     @Override
     public User getByUUID(String UUID) throws ResourceNotFoundException {
-        return userRepository.findAll().stream()
-                .filter(user -> user.getUUID().equals(UUID))
-                .findFirst()
-                .orElseThrow(() -> new ResourceNotFoundException("User with UUID of " + UUID +  " does not exists"));
+        return userRepository.findByUUID(UUID)
+                .orElseThrow(() -> new ResourceNotFoundException("User with UUID of " + UUID + " does not exists"));
     }
 
     @Override
     public boolean isEmailAlreadyExists(String email) {
-        return userRepository.findAll().stream()
-                .map(User::getEmail)
-                .anyMatch(email::equalsIgnoreCase);
+        return userRepository.existsByEmailIgnoreCase(email);
     }
-
 
     @Override
     public Page<User> getAllSuggestedMentions(User currentUser, String name, Pageable pageable) {
-        List<User> users = userRepository.findAllByName(name, pageable).stream()
+        Page<User> page = userRepository.findAllByName(name, pageable);
+        List<User> filtered = page.getContent().stream()
                 .filter(suggestedUser -> !suggestedUser.equals(currentUser))
                 .filter(suggestedUser -> !blockService.isBlockedByYou(currentUser, suggestedUser))
                 .filter(suggestedUser -> !blockService.isYouBeenBlockedBy(currentUser, suggestedUser))
                 .toList();
 
-        int start = (int) pageable.getOffset();
-        int end = Math.min((start + pageable.getPageSize()), users.size());
-
-        List<User> pageContent = users.subList(start, end);
-        return new PageImpl<>(pageContent, pageable, users.size());
+        return new PageImpl<>(filtered, pageable, page.getTotalElements());
     }
 }

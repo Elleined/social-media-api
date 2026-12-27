@@ -36,7 +36,7 @@ public class JWTFilter extends OncePerRequestFilter {
 
         String email = jwtService.getEmail(authenticationHeader);
 
-        if (email != null || SecurityContextHolder.getContext().getAuthentication() == null) {
+        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             UserDetails userDetails = userDetailsService.loadUserByUsername(email);
 
             if (jwtService.isTokenValid(authenticationHeader, userDetails)) {

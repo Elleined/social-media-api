@@ -18,6 +18,6 @@ public class FollowerNotification extends Notification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} started following you";
+        return this.getCreator().getName() + " started following you";
     }
 }

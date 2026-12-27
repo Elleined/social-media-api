@@ -31,8 +31,8 @@ public class NoteReactionNotification extends ReactionNotification {
     @Override
     public String getMessage() {
         if (this.getReaction().getEmoji().getType().equals(Emoji.Type.HEART.name()))
-            return STR."\{this.getCreator().getName()} loves to your note: \"\{this.getNote().getThought()}\" ";
+            return this.getCreator().getName() + " loves to your note: \"" + this.getNote().getThought() + "\" ";
 
-        return STR."\{this.getCreator().getName()} reacted to your note: \"\{this.getNote().getThought()}\" ";
+        return this.getCreator().getName() + " reacted to your note: \"" + this.getNote().getThought() + "\" ";
     }
 }

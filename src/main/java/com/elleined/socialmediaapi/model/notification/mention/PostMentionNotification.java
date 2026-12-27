@@ -29,6 +29,6 @@ public class PostMentionNotification extends MentionNotification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} mentioned you and others in a post: \"\{this.getPost().getBody()}\" ";
+        return this.getCreator().getName() + " mentioned you and others in a post: \"" + this.getPost().getBody() + "\" ";
     }
 }

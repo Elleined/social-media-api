@@ -9,6 +9,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @MappedSuperclass
 @Getter
@@ -50,12 +51,12 @@ public abstract class Notification extends PrimaryKeyIdentity {
     }
 
     public void read() {
-        this.setUpdatedAt(LocalDateTime.now());
+        this.setUpdatedAt(LocalDateTime.now(ZoneOffset.UTC));
         this.setStatus(Status.READ);
     }
 
     public void unread() {
-        this.setUpdatedAt(LocalDateTime.now());
+        this.setUpdatedAt(LocalDateTime.now(ZoneOffset.UTC));
         this.setStatus(Status.UN_READ);
     }
 }

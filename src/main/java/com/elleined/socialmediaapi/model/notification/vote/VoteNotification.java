@@ -30,6 +30,6 @@ public class VoteNotification extends Notification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} \{this.getVote().getVerdict().name()}d your comment: \"\{this.getVote().getComment().getBody()}\" ";
+        return this.getCreator().getName() + " " + this.getVote().getVerdict().name() + "d your comment: \"" + this.getVote().getComment().getBody() + "\" ";
     }
 }

@@ -30,6 +30,6 @@ public class ReplyNotification extends Notification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} replied on your comment: \"\{this.getReply().getComment().getBody()}\" ";
+        return this.getCreator().getName() + " replied on your comment: \"" + this.getReply().getComment().getBody() + "\" ";
     }
 }

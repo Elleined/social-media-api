@@ -13,6 +13,10 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     @Query("SELECT u FROM User u WHERE u.email = :email")
     Optional<User> findByEmail(@Param("email") String email);
 
+    Optional<User> findByUUID(String UUID);
+
+    boolean existsByEmailIgnoreCase(String email);
+
     @Query("SELECT u FROM User u WHERE u.name LIKE CONCAT('%', :name, '%')")
     Page<User> findAllByName(@Param("name") String name, Pageable pageable);
 

@@ -31,8 +31,8 @@ public class PostReactionNotification extends ReactionNotification {
     @Override
     public String getMessage() {
         if (this.getReaction().getEmoji().getType().equals(Emoji.Type.HEART.name()))
-            return STR."\{this.getCreator().getName()} loves to your post: \"\{this.getPost().getBody()}\" ";
+            return this.getCreator().getName() + " loves to your post: \"" + this.getPost().getBody() + "\" ";
 
-        return STR."\{this.getCreator().getName()} reacted to your post: \"\{this.getPost().getBody()}\" ";
+        return this.getCreator().getName() + " reacted to your post: \"" + this.getPost().getBody() + "\" ";
     }
 }

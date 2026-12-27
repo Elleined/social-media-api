@@ -30,6 +30,6 @@ public class SharedPostNotification extends Notification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} shared your post: \"\{this.getPost().getBody()}\" ";
+        return this.getCreator().getName() + " shared your post: \"" + this.getPost().getBody() + "\" ";
     }
 }

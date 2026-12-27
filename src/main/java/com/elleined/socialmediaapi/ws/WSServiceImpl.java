@@ -20,7 +20,7 @@ public class WSServiceImpl implements WSService {
         int postId = commentDTO.getPostDTO().getId();
         int commentId = commentDTO.getId();
 
-        final String destination = STR."/sma/posts/\{postId}/comments";
+        final String destination = "/sma/posts/" + postId + "/comments";
         simpMessagingTemplate.convertAndSend(destination, commentDTO);
         log.debug("Broadcasting comment with id of {} in post with id of {} success", commentId, postId);
     }
@@ -32,7 +32,7 @@ public class WSServiceImpl implements WSService {
         int commentId = replyDTO.getCommentDTO().getId();
         int replyId = replyDTO.getId();
 
-        final String destination = STR."/sma/posts\{postId}/comments/\{commentId}/replies";
+        final String destination = "/sma/posts/" + postId + "/comments/" + commentId + "/replies";
         simpMessagingTemplate.convertAndSend(destination, replyDTO);
         log.debug("Broadcasting reply with id of {} to comment with id of {} success", replyId, commentId);
     }

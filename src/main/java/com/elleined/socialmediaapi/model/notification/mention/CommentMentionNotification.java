@@ -29,6 +29,6 @@ public class CommentMentionNotification extends MentionNotification {
 
     @Override
     public String getMessage() {
-        return STR."\{this.getCreator().getName()} mentioned you and others in a comment: \"\{this.getComment().getBody()}\" ";
+        return this.getCreator().getName() + " mentioned you and others in a comment: \"" + this.getComment().getBody() + "\" ";
     }
 }

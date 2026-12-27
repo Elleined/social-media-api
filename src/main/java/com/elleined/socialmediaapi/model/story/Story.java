@@ -11,6 +11,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Set;
 
 @Entity
@@ -75,8 +76,8 @@ public class Story extends PrimaryKeyIdentity {
         LocalDateTime storyCreation = this.getCreatedAt();
         LocalDateTime storyExpiration = storyCreation.plusDays(1);
 
-        return LocalDateTime.now().isAfter(storyExpiration) ||
-                LocalDateTime.now().equals(storyExpiration);
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        return now.isAfter(storyExpiration) || now.equals(storyExpiration);
     }
 
     public boolean notOwned(Reaction reaction) {

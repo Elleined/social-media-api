@@ -1,6 +1,6 @@
 package com.elleined.socialmediaapi.config;
 
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
@@ -9,18 +9,24 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 
 @Configuration
 @EnableWebSocketMessageBroker
-@RequiredArgsConstructor
 public class WSConfig implements WebSocketMessageBrokerConfigurer {
+
+    private final String[] allowedOrigins;
+
+    public WSConfig(@Value("#{'${allowed-origins}'.split(',')}") String[] allowedOrigins) {
+        this.allowedOrigins = allowedOrigins;
+    }
+
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")
-                .setAllowedOriginPatterns("*") // Used to allow other ports to connect in this websocket
+                .setAllowedOrigins(this.allowedOrigins)
                 .withSockJS();
     }
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-            registry.enableSimpleBroker("/sma", "/sma-notification");
-            registry.setApplicationDestinationPrefixes("/app");
+        registry.enableSimpleBroker("/sma", "/sma-notification");
+        registry.setApplicationDestinationPrefixes("/app");
     }
 }

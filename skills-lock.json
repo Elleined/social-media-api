@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "code-review-improvements": {
+      "commit": "fa8606fea3ba273e867b318b77bdd1f49f062c12",
+      "computedHash": "bf784bc6e82bb982b22f08fa2ef716133408869141081c54ff7cfff550f00d58",
+      "skillPath": "skills/code-review-improvements/SKILL.md",
+      "source": "Elleined/ai-skills",
+      "sourceType": "github"
+    },
+    "java-junit": {
+      "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "computedHash": "53d2be39e3fe25b0d3b5f2aa5fee78689b8e1c63d31bb96150190d31429b60fd",
+      "skillPath": "skills/java-junit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "java-springboot": {
+      "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "computedHash": "7a3a5343773c126e788966041eca919180e3347f01b66d5dea8dd9923cafd897",
+      "skillPath": "skills/java-springboot/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "java-typescript-tests": {
+      "commit": "fa8606fea3ba273e867b318b77bdd1f49f062c12",
+      "computedHash": "8d44b42299c195f242d5d7f00da0bf37f6ebad1e06fa7b36596373fe8ae8d499",
+      "skillPath": "skills/java-typescript-tests/SKILL.md",
+      "source": "Elleined/ai-skills",
+      "sourceType": "github"
+    },
+    "spring-boot-openapi-documentation": {
+      "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
+      "computedHash": "8602fa826cb86ae9bd37ff4273a8aabea0457c92113f754540b57ac46d231ed9",
+      "skillPath": "plugins/developer-kit-java/skills/spring-boot-openapi-documentation/SKILL.md",
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github"
+    },
+    "spring-boot-testing": {
+      "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "computedHash": "00b15f274b55e37a903c037e9919c359c703d26a7f474017febde24025079c23",
+      "skillPath": "skills/spring-boot-testing/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "springboot-security": {
+      "commit": "88e768f5966094ce7ee163d205ce61c0a566ae31",
+      "computedHash": "0d3a005019c4fb8512303a71b30850765f59e03b4a495181aaf6e4477287444c",
+      "skillPath": "skills/springboot-security/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

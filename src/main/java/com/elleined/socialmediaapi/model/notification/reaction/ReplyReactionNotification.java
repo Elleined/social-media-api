@@ -31,8 +31,8 @@ public class ReplyReactionNotification extends ReactionNotification {
     @Override
     public String getMessage() {
         if (this.getReaction().getEmoji().getType().equals(Emoji.Type.HEART.name()))
-            return STR."\{this.getCreator().getName()} loves to your reply: \"\{this.getReply().getBody()}\" ";
+            return this.getCreator().getName() + " loves to your reply: \"" + this.getReply().getBody() + "\" ";
 
-        return STR."\{this.getCreator().getName()} reacted to your reply: \"\{this.getReply().getBody()}\" ";
+        return this.getCreator().getName() + " reacted to your reply: \"" + this.getReply().getBody() + "\" ";
     }
 }

@@ -1,5 +1,6 @@
 package com.elleined.socialmediaapi.ws.notification;
 
+import com.elleined.socialmediaapi.dto.notification.NotificationDTO;
 import com.elleined.socialmediaapi.dto.notification.follow.FollowerNotificationDTO;
 import com.elleined.socialmediaapi.dto.notification.friend.FriendRequestNotificationDTO;
 import com.elleined.socialmediaapi.dto.notification.main.CommentNotificationDTO;
@@ -9,7 +10,11 @@ import com.elleined.socialmediaapi.dto.notification.mention.PostMentionNotificat
 import com.elleined.socialmediaapi.dto.notification.mention.ReplyMentionNotificationDTO;
 import com.elleined.socialmediaapi.dto.notification.mention.StoryMentionNotificationDTO;
 import com.elleined.socialmediaapi.dto.notification.post.SharedPostNotificationDTO;
-import com.elleined.socialmediaapi.dto.notification.reaction.*;
+import com.elleined.socialmediaapi.dto.notification.reaction.CommentReactionNotificationDTO;
+import com.elleined.socialmediaapi.dto.notification.reaction.NoteReactionNotificationDTO;
+import com.elleined.socialmediaapi.dto.notification.reaction.PostReactionNotificationDTO;
+import com.elleined.socialmediaapi.dto.notification.reaction.ReplyReactionNotificationDTO;
+import com.elleined.socialmediaapi.dto.notification.reaction.StoryReactionNotificationDTO;
 import com.elleined.socialmediaapi.dto.notification.vote.VoteNotificationDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,197 +25,96 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @Slf4j
 public class NotificationWSServiceImpl implements NotificationWSService {
+    private static final String NOTIFICATION_DESTINATION_PREFIX = "/sma-notification/users/";
+
     private final SimpMessagingTemplate simpMessagingTemplate;
 
-    @Override
-    public void notifyOnComment(CommentNotificationDTO commentNotificationDTO) {
-        if (commentNotificationDTO.isRead())
+    private void sendNotification(NotificationDTO notificationDTO, String label) {
+        if (notificationDTO.isRead()) {
             return;
-
-        int receiverId = commentNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, commentNotificationDTO);
-        log.debug("Broadcasting comment notification success");
+        }
+        String destination = NOTIFICATION_DESTINATION_PREFIX + notificationDTO.getReceiverId();
+        simpMessagingTemplate.convertAndSend(destination, notificationDTO);
+        log.debug("Broadcasting {} notification success", label);
     }
 
     @Override
-    public void notifyOnReply(ReplyNotificationDTO replyNotificationDTO) {
-        if (replyNotificationDTO.isRead())
-            return;
-
-        int receiverId = replyNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, replyNotificationDTO);
-        log.debug("Broadcasting reply notification success");
+    public void notifyOnComment(CommentNotificationDTO dto) {
+        sendNotification(dto, "comment");
     }
 
     @Override
-    public void notifyOnReaction(PostReactionNotificationDTO postReactionNotificationDTO) {
-        if (postReactionNotificationDTO.isRead())
-            return;
-
-        int receiverId = postReactionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, postReactionNotificationDTO);
-        log.debug("Broadcasting post reaction notification success");
+    public void notifyOnReply(ReplyNotificationDTO dto) {
+        sendNotification(dto, "reply");
     }
 
     @Override
-    public void notifyOnReaction(CommentReactionNotificationDTO commentReactionNotificationDTO) {
-        if (commentReactionNotificationDTO.isRead())
-            return;
-
-        int receiverId = commentReactionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, commentReactionNotificationDTO);
-        log.debug("Broadcasting comment reaction notification success");
+    public void notifyOnReaction(PostReactionNotificationDTO dto) {
+        sendNotification(dto, "post reaction");
     }
 
     @Override
-    public void notifyOnReaction(ReplyReactionNotificationDTO replyReactionNotificationDTO) {
-        if (replyReactionNotificationDTO.isRead())
-            return;
-
-        int receiverId = replyReactionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, replyReactionNotificationDTO);
-        log.debug("Broadcasting reply reaction notification success");
+    public void notifyOnReaction(CommentReactionNotificationDTO dto) {
+        sendNotification(dto, "comment reaction");
     }
 
     @Override
-    public void notifyOnReaction(StoryReactionNotificationDTO storyReactionNotificationDTO) {
-        if (storyReactionNotificationDTO.isRead())
-            return;
-
-        int receiverId = storyReactionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, storyReactionNotificationDTO);
-        log.debug("Broadcasting story reaction notification success");
+    public void notifyOnReaction(ReplyReactionNotificationDTO dto) {
+        sendNotification(dto, "reply reaction");
     }
 
     @Override
-    public void notifyOnReaction(NoteReactionNotificationDTO noteReactionNotificationDTO) {
-        if (noteReactionNotificationDTO.isRead())
-            return;
-
-        int receiverId = noteReactionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, noteReactionNotificationDTO);
-        log.debug("Broadcasting note reaction notification success");
+    public void notifyOnReaction(StoryReactionNotificationDTO dto) {
+        sendNotification(dto, "story reaction");
     }
 
     @Override
-    public void notifyOnMentioned(PostMentionNotificationDTO postMentionNotificationDTO) {
-        if (postMentionNotificationDTO.isRead())
-            return;
-
-        int receiverId = postMentionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, postMentionNotificationDTO);
-        log.debug("Broadcasting post mention notification success");
+    public void notifyOnReaction(NoteReactionNotificationDTO dto) {
+        sendNotification(dto, "note reaction");
     }
 
     @Override
-    public void notifyOnMentioned(CommentMentionNotificationDTO commentMentionNotificationDTO) {
-        if (commentMentionNotificationDTO.isRead())
-            return;
-
-        int receiverId = commentMentionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, commentMentionNotificationDTO);
-        log.debug("Broadcasting comment mention notification success");
+    public void notifyOnMentioned(PostMentionNotificationDTO dto) {
+        sendNotification(dto, "post mention");
     }
 
     @Override
-    public void notifyOnMentioned(ReplyMentionNotificationDTO replyMentionNotificationDTO) {
-        if (replyMentionNotificationDTO.isRead())
-            return;
-
-        int receiverId = replyMentionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, replyMentionNotificationDTO);
-        log.debug("Broadcasting reply mention notification success");
+    public void notifyOnMentioned(CommentMentionNotificationDTO dto) {
+        sendNotification(dto, "comment mention");
     }
 
     @Override
-    public void notifyOnMentioned(StoryMentionNotificationDTO storyMentionNotificationDTO) {
-        if (storyMentionNotificationDTO.isRead())
-            return;
-
-        int receiverId = storyMentionNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, storyMentionNotificationDTO);
-        log.debug("Broadcasting story mention notification success");
+    public void notifyOnMentioned(ReplyMentionNotificationDTO dto) {
+        sendNotification(dto, "reply mention");
     }
 
     @Override
-    public void notifyOnVote(VoteNotificationDTO voteNotificationDTO) {
-         if (voteNotificationDTO.isRead())
-            return;
-
-         int receiverId = voteNotificationDTO.getReceiverId();
-
-         final String destination = STR."/sma-notification/users/\{receiverId}";
-         simpMessagingTemplate.convertAndSend(destination, voteNotificationDTO);
-         log.debug("Broadcasting vote notification");
+    public void notifyOnMentioned(StoryMentionNotificationDTO dto) {
+        sendNotification(dto, "story mention");
     }
 
     @Override
-    public void notifyOnShare(SharedPostNotificationDTO sharedPostNotificationDTO) {
-         if (sharedPostNotificationDTO.isRead())
-            return;
-
-         int receiverId = sharedPostNotificationDTO.getReceiverId();
-
-         final String destination = STR."/sma-notification/users/\{receiverId}";
-         simpMessagingTemplate.convertAndSend(destination, sharedPostNotificationDTO);
-         log.debug("Broadcasting sharedPost notification");
+    public void notifyOnVote(VoteNotificationDTO dto) {
+        sendNotification(dto, "vote");
     }
 
     @Override
-    public void notifyOnFollow(FollowerNotificationDTO followerNotificationDTO) {
-         if (followerNotificationDTO.isRead())
-            return;
-
-         int receiverId = followerNotificationDTO.getReceiverId();
-
-         final String destination = STR."/sma-notification/users/\{receiverId}";
-         simpMessagingTemplate.convertAndSend(destination, followerNotificationDTO);
-         log.debug("Broadcasting follower notification");
+    public void notifyOnShare(SharedPostNotificationDTO dto) {
+        sendNotification(dto, "sharedPost");
     }
 
     @Override
-    public void notifyOnReceiveFriendRequest(FriendRequestNotificationDTO friendRequestNotificationDTO) {
-        if (friendRequestNotificationDTO.isRead())
-            return;
-
-        int receiverId = friendRequestNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, friendRequestNotificationDTO);
-        log.debug("Broadcasting receive friend request notification");
+    public void notifyOnFollow(FollowerNotificationDTO dto) {
+        sendNotification(dto, "follower");
     }
 
     @Override
-    public void notifyOnAcceptFriendRequest(FriendRequestNotificationDTO friendRequestNotificationDTO) {
-        if (friendRequestNotificationDTO.isRead())
-            return;
+    public void notifyOnReceiveFriendRequest(FriendRequestNotificationDTO dto) {
+        sendNotification(dto, "receive friend request");
+    }
 
-        int receiverId = friendRequestNotificationDTO.getReceiverId();
-
-        final String destination = STR."/sma-notification/users/\{receiverId}";
-        simpMessagingTemplate.convertAndSend(destination, friendRequestNotificationDTO);
-        log.debug("Broadcasting accepted friend request notification");
+    @Override
+    public void notifyOnAcceptFriendRequest(FriendRequestNotificationDTO dto) {
+        sendNotification(dto, "accepted friend request");
     }
 }

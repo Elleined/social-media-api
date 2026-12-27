@@ -10,6 +10,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Set;
 
 
@@ -57,8 +58,8 @@ public class Note extends PrimaryKeyIdentity {
         LocalDateTime noteCreation = this.getCreatedAt();
         LocalDateTime noteExpiration = noteCreation.plusDays(1);
 
-        return LocalDateTime.now().isAfter(noteExpiration) ||
-                LocalDateTime.now().equals(noteExpiration);
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        return now.isAfter(noteExpiration) || now.equals(noteExpiration);
     }
 
     public boolean notOwned(Reaction reaction) {
