@@ -20,6 +20,21 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     @Query("SELECT u FROM User u WHERE u.name LIKE CONCAT('%', :name, '%')")
     Page<User> findAllByName(@Param("name") String name, Pageable pageable);
 
+    @Query("""
+            SELECT u FROM User u
+            WHERE u.name LIKE CONCAT('%', :name, '%')
+              AND u <> :currentUser
+              AND NOT EXISTS (
+                  SELECT 1 FROM User me JOIN me.blockedUsers b
+                  WHERE me = :currentUser AND b = u
+              )
+              AND NOT EXISTS (
+                  SELECT 1 FROM User other JOIN other.blockedUsers b
+                  WHERE other = u AND b = :currentUser
+              )
+            """)
+    Page<User> findAllSuggestedMentions(@Param("currentUser") User currentUser, @Param("name") String name, Pageable pageable);
+
     @Query("SELECT u.blockedUsers FROM User u WHERE u = :currentUser")
     Page<User> findAllBlockedUsers(@Param("currentUser") User currentUser, Pageable pageable);
 

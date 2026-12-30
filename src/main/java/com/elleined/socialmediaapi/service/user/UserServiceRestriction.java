@@ -8,6 +8,8 @@ import com.elleined.socialmediaapi.model.reaction.Reaction;
 import com.elleined.socialmediaapi.model.story.Story;
 import com.elleined.socialmediaapi.model.user.User;
 
+import java.util.Objects;
+
 public interface UserServiceRestriction {
 
     default boolean notOwned(User currentUser, Post post) {
@@ -27,10 +29,10 @@ public interface UserServiceRestriction {
     }
 
     default boolean notOwned(User currentUser, Story story) {
-        return currentUser.getStory() != story;
+        return !Objects.equals(currentUser.getStory(), story);
     }
 
     default boolean notOwned(User currentUser, Note note) {
-        return !currentUser.getNote().equals(note);
+        return !Objects.equals(currentUser.getNote(), note);
     }
 }

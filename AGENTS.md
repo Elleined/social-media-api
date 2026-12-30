@@ -18,7 +18,7 @@ Operational guide for AI coding agents working on `social-media-api`.
 - Base package: `com.elleined.socialmediaapi`
 - Main packages: `config`, `controller`, `dto`, `exception`, `jwt`, `mapper`, `model`, `populator`, `repository`, `request`, `scheduler`, `service`, `validator`, `ws`.
 - Context path: `/api/v1/sma`
-- `CORSConfig` lives in `com.elleined.socialmediaapi` and reads comma-separated `allowed-origins` with no spaces; keep `.allowedMethods(...)` aligned with the HTTP methods actually exposed by controllers (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`).
+- `CORSConfig` lives in `com.elleined.socialmediaapi` and reads comma-separated `allowed-origins` and `allowed-methods` (no spaces) as `List<String>` via `@Value`, passing `.toArray(String[]::new)`; keep `ALLOWED_METHODS` aligned with the HTTP methods actually exposed by controllers (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`).
 - Use `${VAR:default}` fallbacks in `src/main/resources/application.properties` so IDE dev runs work zero-config.
 - Use MapStruct (`1.6.3`) for entity/DTO mapping alongside Lombok (`1.18.48`) with `lombok-mapstruct-binding`.
 
