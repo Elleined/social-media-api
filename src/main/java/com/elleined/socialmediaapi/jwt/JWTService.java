@@ -11,13 +11,12 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.function.Function;
 
 @Service
 public class JWTService {
     private static final String BEARER_PREFIX = "Bearer ";
 
-    private final String key;
+    private final SecretKey signingKey;
     private final long expiration;
     private final long refreshExpiration;
 
@@ -25,14 +24,9 @@ public class JWTService {
             @Value("${application.security.jwt.secret}") String key,
             @Value("${application.security.jwt.expiration}") long expiration,
             @Value("${application.security.jwt.refresh-token.expiration}") long refreshExpiration) {
-        this.key = key;
+        this.signingKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(key));
         this.expiration = expiration;
         this.refreshExpiration = refreshExpiration;
-    }
-
-    private <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
-        final Claims claims = extractAllClaims(extractRawToken(token));
-        return claimsResolver.apply(claims);
     }
 
     public String generateToken(String email) {
@@ -44,39 +38,35 @@ public class JWTService {
     }
 
     private String generateToken(String email, long expiration) {
+        long now = System.currentTimeMillis();
         return Jwts.builder()
                 .claims(new HashMap<>())
                 .subject(email)
-                .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + expiration))
-                .signWith(getSignInKey())
+                .issuedAt(new Date(now))
+                .expiration(new Date(now + expiration))
+                .signWith(signingKey)
                 .compact();
     }
 
-    public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String email = this.getEmail(token);
-        return email.equals(userDetails.getUsername()) && !isTokenExpired(token);
-    }
-
-    private boolean isTokenExpired(String token) {
-        return extractExpiration(token).before(new Date());
-    }
-
-    private Date extractExpiration(String token) {
-        return extractClaim(token, Claims::getExpiration);
-    }
-
-    private Claims extractAllClaims(String token) {
+    public Claims extractAllClaims(String token) {
         return Jwts.parser()
-                .verifyWith(getSignInKey())
+                .verifyWith(signingKey)
                 .build()
-                .parseSignedClaims(token)
+                .parseSignedClaims(extractRawToken(token))
                 .getPayload();
     }
 
-    private SecretKey getSignInKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(key);
-        return Keys.hmacShaKeyFor(keyBytes);
+    public boolean isClaimsValid(Claims claims, UserDetails userDetails) {
+        String email = claims.getSubject();
+        Date expirationDate = claims.getExpiration();
+        return email != null
+                && email.equals(userDetails.getUsername())
+                && expirationDate != null
+                && !expirationDate.before(new Date());
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+        return isClaimsValid(extractAllClaims(token), userDetails);
     }
 
     private String extractRawToken(String token) {
@@ -87,6 +77,6 @@ public class JWTService {
     }
 
     public String getEmail(String token) {
-        return extractClaim(token, Claims::getSubject);
+        return extractAllClaims(token).getSubject();
     }
 }

@@ -1,12 +1,5 @@
 {
   "skills": {
-    "code-review-improvements": {
-      "commit": "fa8606fea3ba273e867b318b77bdd1f49f062c12",
-      "computedHash": "bf784bc6e82bb982b22f08fa2ef716133408869141081c54ff7cfff550f00d58",
-      "skillPath": "skills/code-review-improvements/SKILL.md",
-      "source": "Elleined/ai-skills",
-      "sourceType": "github"
-    },
     "java-junit": {
       "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
       "computedHash": "53d2be39e3fe25b0d3b5f2aa5fee78689b8e1c63d31bb96150190d31429b60fd",
@@ -19,13 +12,6 @@
       "computedHash": "7a3a5343773c126e788966041eca919180e3347f01b66d5dea8dd9923cafd897",
       "skillPath": "skills/java-springboot/SKILL.md",
       "source": "github/awesome-copilot",
-      "sourceType": "github"
-    },
-    "java-typescript-tests": {
-      "commit": "fa8606fea3ba273e867b318b77bdd1f49f062c12",
-      "computedHash": "8d44b42299c195f242d5d7f00da0bf37f6ebad1e06fa7b36596373fe8ae8d499",
-      "skillPath": "skills/java-typescript-tests/SKILL.md",
-      "source": "Elleined/ai-skills",
       "sourceType": "github"
     },
     "spring-boot-openapi-documentation": {

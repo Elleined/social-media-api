@@ -7,9 +7,7 @@ import com.elleined.socialmediaapi.jwt.JWTService;
 import com.elleined.socialmediaapi.mapper.user.UserMapper;
 import com.elleined.socialmediaapi.model.user.User;
 import com.elleined.socialmediaapi.repository.user.UserRepository;
-import com.elleined.socialmediaapi.service.block.BlockService;
 import com.elleined.socialmediaapi.service.user.UserServiceImpl;
-import com.elleined.socialmediaapi.validator.EmailValidator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -59,12 +57,6 @@ class LoginFlowIntegrationTest {
 
     @MockitoBean
     private UserMapper userMapper;
-
-    @MockitoBean
-    private BlockService blockService;
-
-    @MockitoBean
-    private EmailValidator emailValidator;
 
     @MockitoBean
     private PlatformTransactionManager transactionManager;
@@ -118,6 +110,6 @@ class LoginFlowIntegrationTest {
 
         // Assert
         resultActions.andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message").isNotEmpty());
+                .andExpect(jsonPath("$.detail").isNotEmpty());
     }
 }

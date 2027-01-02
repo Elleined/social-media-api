@@ -2,6 +2,7 @@ package com.elleined.socialmediaapi.config;
 
 import com.elleined.socialmediaapi.jwt.JWTFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -18,23 +19,31 @@ public class SecurityConfiguration {
 
     private final JWTFilter jwtFilter;
 
+    @Value("${springdoc.swagger-ui.enabled:false}")
+    private boolean openApiEnabled;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Only use for JWT
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class) // Only use for JWT
-                .authorizeHttpRequests(request -> request
-                        .requestMatchers(
-                                "/login/**",
-                                "/register/**",
-                                "/actuator/health",
-                                "/actuator/info",
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .authorizeHttpRequests(request -> {
+                    request.requestMatchers(
+                            "/login/**",
+                            "/register/**",
+                            "/actuator/health",
+                            "/actuator/info"
+                    ).permitAll();
+                    if (openApiEnabled) {
+                        request.requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
-                        ).permitAll()
-                        .anyRequest().authenticated())
+                        ).permitAll();
+                    }
+                    request.anyRequest().authenticated();
+                })
                 .build();
     }
 }

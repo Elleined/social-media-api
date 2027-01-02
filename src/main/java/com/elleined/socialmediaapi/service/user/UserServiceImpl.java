@@ -5,12 +5,9 @@ import com.elleined.socialmediaapi.jwt.JWTService;
 import com.elleined.socialmediaapi.mapper.user.UserMapper;
 import com.elleined.socialmediaapi.model.user.User;
 import com.elleined.socialmediaapi.repository.user.UserRepository;
-import com.elleined.socialmediaapi.service.block.BlockService;
-import com.elleined.socialmediaapi.validator.EmailValidator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -22,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Slf4j
@@ -33,10 +29,6 @@ import java.util.Set;
 public class UserServiceImpl implements UserService, UserServiceRestriction {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-
-    private final BlockService blockService;
-
-    private final EmailValidator emailValidator;
 
     private final AuthenticationManager authenticationManager;
     private final JWTService jwtService;
@@ -102,13 +94,6 @@ public class UserServiceImpl implements UserService, UserServiceRestriction {
 
     @Override
     public Page<User> getAllSuggestedMentions(User currentUser, String name, Pageable pageable) {
-        Page<User> page = userRepository.findAllByName(name, pageable);
-        List<User> filtered = page.getContent().stream()
-                .filter(suggestedUser -> !suggestedUser.equals(currentUser))
-                .filter(suggestedUser -> !blockService.isBlockedByYou(currentUser, suggestedUser))
-                .filter(suggestedUser -> !blockService.isYouBeenBlockedBy(currentUser, suggestedUser))
-                .toList();
-
-        return new PageImpl<>(filtered, pageable, page.getTotalElements());
+        return userRepository.findAllSuggestedMentions(currentUser, name, pageable);
     }
 }
