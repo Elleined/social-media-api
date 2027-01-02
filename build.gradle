@@ -2,7 +2,7 @@ import net.ltgt.gradle.errorprone.CheckSeverity
 
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.2.0'
+    id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'net.ltgt.errorprone' version '4.4.0'
 }
@@ -13,10 +13,10 @@ description = 'REST API that supports social media functionalities'
 
 ext {
     lombokVersion = '1.18.48'
-    mapstructVersion = '1.6.3'
+    mapstructVersion = '1.7.0'
     lombokMapstructBindingVersion = '0.2.0'
-    datafakerVersion = '2.2.2'
-    jwtVersion = '0.12.6'
+    datafakerVersion = '2.7.0'
+    jwtVersion = '0.13.0'
 }
 
 java {
@@ -42,7 +42,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1'
 
     implementation "org.mapstruct:mapstruct:${mapstructVersion}"
     implementation "net.datafaker:datafaker:${datafakerVersion}"
